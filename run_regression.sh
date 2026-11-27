@@ -85,6 +85,7 @@ export EVALUATE="${BASE}/homstrad_bench.awk"
 run_test run_homstrad_alignment_quality "run_homstrad_alignment_quality.sh"
 run_test run_easy_complex_search "run_easy_complex_search.sh"
 run_test run_clusearch_multimersearch "run_clusearch_multimersearch.sh"
+run_test run_subdb_dimer_interface_cluster "run_subdb_dimer_interface_cluster.sh"
 set -e
 printf "\n"
 ERR=0
