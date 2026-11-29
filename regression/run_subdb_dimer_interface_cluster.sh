@@ -1,6 +1,6 @@
 #!/bin/sh -ex
 
-QUERY="${DATADIR}/complex/complexdir.tar.gz"
+QUERY="${DATADIR}/complex/dimerdir.tar.gz"
 
 "${FOLDSEEK}" createdb "$QUERY" "$RESULTS/db"
 "${FOLDSEEK}" createdimerdb "$RESULTS/db" "$RESULTS/dimerdb" "$RESULTS/dimertmp"
@@ -14,7 +14,7 @@ awk 'FNR==NR{name[$1]=1; next}{if($3 in name){print}}' "$RESULTS/multimerclu.ind
 
 ACTUAL=$(awk 'BEGIN{qtm=0;ttm=0;n=0}{qtm+=$5;ttm+=$6;n++}END{print qtm,ttm,n}' "$RESULTS/aln_report")
 
-TARGET="2238.56 2238.57 2345"
+TARGET="70.5852 70.5775 74"
 
 awk -v actual="$ACTUAL" -v target="$TARGET" \
     'BEGIN { print (actual == target) ? "GOOD" : "BAD"; print "Expected: ", target; print "Actual: ", actual; }' \
